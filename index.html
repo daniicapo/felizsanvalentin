@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz San Valentín ❤️</title>
+
+<style>
+    * {
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff5f8a, #ff8fb1);
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+
+        /* CURSOR CORAZÓN GRANDE (SEGURO) */
+        cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABZElEQVRYR+2WsU4CQRCFv7VqQkKxELW0sLGwsbCwsfAEbCxsbCxsLCwsLEwsbCwsLAwsLCwsbExsLCwsf4CQxJkP3N3M7u3s7M5uYk8z8zO3PvzZtZ0zBv4QnYBtoA2cA3cD3wFZgEtgEN4BJ4Aq6l2wD3wEbgFtgJ7gFzqfAN+APeAH2A3mY0XwG6k7QhYVvQWcHkWnQJvAANoU8Qxgq2v4A9pZr6P8ApoJH+G3gD9gTq6v2M0WcJ8yV7U2s1XxYQY8k2pX0M7l2l+R9Ue8b7n0W4wPpJZ4qz5mXQf1zH5N0Yz5N0Qf5q3Q9n5n+V4Qv5Xyq4J8r1F8nYp1Z9kq1Zp8n1Q8w7m8f8c9o5X8v4P0Jz8C3gE7gEbgEbgEbgEbgEbgEbgEbgEbgEb4B/8A6uZ9p7oU2QAAAABJRU5ErkJggg==") 16 16, auto;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 45px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 45px rgba(0,0,0,0.25);
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 1.3em;
+    }
+
+    /* LLUVIA DE CORAZONES */
+    .heart {
+        position: absolute;
+        top: -60px;
+        pointer-events: none;
+        animation: fall linear infinite;
+        filter: drop-shadow(0 0 8px rgba(255,0,80,.8));
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(120vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    /* DESTELLOS */
+    .spark {
+        position: absolute;
+        pointer-events: none;
+        animation: spark 0.8s ease-out forwards;
+        color: #ff2f6d;
+    }
+
+    @keyframes spark {
+        from { transform: scale(1); opacity: 1; }
+        to { transform: scale(2); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>❤️ Feliz San Valentín ❤️</h1>
+    <p>
+        Desde que llegaste, todo es más bonito.<br>
+        Gracias por cada sonrisa y cada momento juntos.
+    </p>
+    <p>💞 Te quiero más de lo que las palabras pueden decir 💞</p>
+</div>
+
+<script>
+    // LLUVIA
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (30 + Math.random() * 30) + "px";
+        h.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 100);
+
+    // DESTELLOS CORAZÓN
+    document.addEventListener("mousemove", e => {
+        for (let i = 0; i < 3; i++) {
+            const s = document.createElement("div");
+            s.className = "spark";
+            s.innerHTML = "💖";
+            s.style.left = e.clientX + (Math.random()*20-10) + "px";
+            s.style.top = e.clientY + (Math.random()*20-10) + "px";
+            s.style.fontSize = (14 + Math.random()*14) + "px";
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 800);
+        }
+    });
+</script>
+
+</body>
+</html>
